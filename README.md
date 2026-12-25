@@ -4,7 +4,7 @@ A modern and responsive invoice generator built with HTML, CSS, and Vanilla Java
 
 ## 🌐 Live Demo
 
-[View InvoiceFlow]()
+[View InvoiceFlow](https://johnyisbackk.github.io/js-invoiceFlow/)
 
 ## 📸 Preview
 
