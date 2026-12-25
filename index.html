@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="InvoiceFlow - Create, customize and print professional invoice previews."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="script.js" defer></script>
+    <title>InvoiceFlow | Invoice Generator</title>
+  </head>
+  <body>
+    <!-- ========================================== -->
+    <!-- BACKGROUND EFFECTS -->
+    <!-- ========================================== -->
+
+    <div class="background-effects" aria-hidden="true">
+      <div class="glow glow-primary"></div>
+      <div class="glow glow-secondary"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HEADER -->
+    <!-- ========================================== -->
+
+    <header class="header">
+      <div class="header-container">
+        <a href="#" class="logo">
+          <i data-lucide="receipt-text"></i>
+          <h2>Invoice<span>Flow</span></h2>
+        </a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="toggleBtn"
+            aria-label="Toggle theme"
+          >
+            <i data-lucide="moon" class="moon-icon"></i>
+            <i data-lucide="sun" class="sun-icon"></i>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="resetBtn"
+            aria-label="Reset invoice"
+          >
+            <i data-lucide="refresh-cw"></i>
+            <span>Reset</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="printBtn"
+            aria-label="Print invoice"
+          >
+            <i data-lucide="printer"></i>
+            <span>Print Invoice</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ========================================== -->
+      <!-- INVOICE EDITOR -->
+      <!-- ========================================== -->
+
+      <section class="invoice-editor">
+        <!-- ========================================== -->
+        <!-- EDITOR HEADER -->
+        <!-- ========================================== -->
+
+        <div class="editor-header">
+          <h1>Create Invoice</h1>
+          <p>Enter invoice details and add your services.</p>
+        </div>
+
+        <form class="invoice-form" id="invoiceForm">
+          <!-- ========================================== -->
+          <!-- INVOICE DETAILS -->
+          <!-- ========================================== -->
+
+          <div class="editor-card invoice-details">
+            <h2>Invoice Details</h2>
+
+            <div class="details-grid">
+              <div class="form-group">
+                <label for="invoiceNumber">Invoice number</label>
+                <input
+                  type="text"
+                  id="invoiceNumber"
+                  name="invoiceNumber"
+                  placeholder="INV-2026-001"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="issueDate">Issue date</label>
+                <input type="date" id="issueDate" name="issueDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="dueDate">Due date</label>
+                <input type="date" id="dueDate" name="dueDate" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- SENDER / RECIPIENT -->
+          <!-- ========================================== -->
+
+          <div class="invoice-parties-grid">
+            <div class="editor-card sender-card">
+              <h2>From</h2>
+
+              <div class="form-group">
+                <label for="senderName">Business name</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="senderName"
+                  placeholder="Your business name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail">Email address</label>
+                <input
+                  type="email"
+                  id="senderEmail"
+                  name="senderEmail"
+                  placeholder="hello@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderAddress">Address</label>
+                <textarea
+                  id="senderAddress"
+                  name="senderAddress"
+                  placeholder="Your business address"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="editor-card recipient-card">
+              <h2>Bill to</h2>
+
+              <div class="form-group">
+                <label for="recipientName">Business name</label>
+                <input
+                  type="text"
+                  id="recipientName"
+                  name="recipientName"
+                  placeholder="Client business name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="recipientEmail">Email address</label>
+                <input
+                  type="email"
+                  id="recipientEmail"
+                  name="recipientEmail"
+                  placeholder="billing@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="recipientAddress">Address</label>
+                <textarea
+                  id="recipientAddress"
+                  name="recipientAddress"
+                  placeholder="Client business address"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- LINE ITEMS -->
+          <!-- ========================================== -->
+
+          <div class="editor-card line-items">
+            <div class="line-items-header">
+              <h2>Line Items</h2>
+
+              <button type="button" class="btn btn-secondary" id="addItemBtn">
+                <i data-lucide="plus"></i>
+                <span>Add Item</span>
+              </button>
+            </div>
+
+            <div class="items-table-wrapper">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Unit price</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+
+                <tbody id="itemsContainer">
+                  <!-- THIS WILL BE RENDERED IN JS -->
+
+                  <tr class="item-row" data-id="1">
+                    <td>
+                      <input
+                        type="text"
+                        class="item-description"
+                        placeholder="Service description"
+                        aria-label="Service description"
+                      />
+                    </td>
+
+                    <td>
+                      <input
+                        type="number"
+                        class="item-quantity"
+                        value="1"
+                        min="1"
+                        aria-label="Quantity"
+                      />
+                    </td>
+
+                    <td>
+                      <input
+                        type="number"
+                        class="item-price"
+                        value="0"
+                        min="0"
+                        step="0.01"
+                        aria-label="Unit price"
+                      />
+                    </td>
+
+                    <td>
+                      <span class="item-total">€0.00</span>
+                    </td>
+
+                    <td>
+                      <button
+                        type="button"
+                        class="remove-item-btn"
+                        aria-label="Remove item"
+                      >
+                        <i data-lucide="trash-2"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="line-items-total">
+              <span>Total:</span>
+              <strong id="itemsTotalValue">€0.00</strong>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- LIVE PREVIEW -->
+      <!-- ========================================== -->
+
+      <section class="invoice-preview">
+        <!-- ========================================== -->
+        <!-- PREVIEW HEADER -->
+        <!-- ========================================== -->
+
+        <div class="preview-header">
+          <i data-lucide="eye"></i>
+          <h2>Live Preview</h2>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- INVOICE DOCUMENT -->
+        <!-- ========================================== -->
+
+        <div class="invoice-document" id="invoiceDocument">
+          <div class="document-header">
+            <h2 id="previewBusinessName">Your Business</h2>
+
+            <div class="document-title">
+              <h1>INVOICE</h1>
+              <span id="previewInvoiceNumber">INV-2026-001</span>
+            </div>
+          </div>
+
+          <div class="document-divider"></div>
+
+          <!-- ========================================== -->
+          <!-- INVOICE PARTIES -->
+          <!-- ========================================== -->
+
+          <div class="document-parties">
+            <div class="document-sender">
+              <h3>From</h3>
+
+              <strong id="previewSenderName">Your Business</strong>
+              <p id="previewSenderEmail">hello@example.com</p>
+              <p id="previewSenderAddress">Business address</p>
+            </div>
+
+            <div class="document-recipient">
+              <h3>Bill To</h3>
+
+              <strong id="previewRecipientName">Client Name</strong>
+              <p id="previewRecipientEmail">billing@example.com</p>
+              <p id="previewRecipientAddress">Client address</p>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- INVOICE DATES -->
+          <!-- ========================================== -->
+
+          <div class="document-dates">
+            <div class="document-date">
+              <span>Issue Date</span>
+              <strong id="previewIssueDate">—</strong>
+            </div>
+
+            <div class="document-date">
+              <span>Due Date</span>
+              <strong id="previewDueDate">—</strong>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- INVOICE ITEMS TABLE -->
+          <!-- ========================================== -->
+
+          <table class="document-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+
+            <tbody id="previewItemsContainer">
+              <!-- THIS WILL BE RENDERED IN JS -->
+
+              <tr>
+                <td>Service description</td>
+                <td>1</td>
+                <td>€0.00</td>
+                <td>€0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ========================================== -->
+          <!-- INVOICE TOTAL -->
+          <!-- ========================================== -->
+
+          <div class="document-total">
+            <span>Total Due</span>
+            <strong id="previewTotal">€0.00</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
